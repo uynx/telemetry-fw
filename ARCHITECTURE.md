@@ -16,7 +16,7 @@ graph TD
   frame["frame<br/>CRC-16, COBS and frame building, shared with the host tests"]
   FreeRTOSConfig["FreeRTOSConfig<br/>kernel settings: 1 kHz tick, 8 KB heap, 4 priorities, interrupt priority limits"]
 
-  startup -. calls main and names its two handlers .-> main
+  startup -.->|"calls main and names its two handlers"| main
   main --> frame
   main --> rtos[(FreeRTOS kernel, ARM_CM3 port)]:::external
   startup --> rtos
