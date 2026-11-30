@@ -18,6 +18,7 @@ build/test_frame: test/test_frame.c src/frame.c src/frame.h
 test: build/test_frame build/fw.elf
 	./build/test_frame
 	python3 test/test_qemu.py build/fw.elf
+	! command -v archmap >/dev/null || archmap check .
 
 clean:
 	rm -rf build
